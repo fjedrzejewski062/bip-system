@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Artykuły - Admin - BIP XYZ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/wcag.css}">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-dark text-white">
+
+<div th:replace="~{fragments :: background}"></div>
+
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container flex-grow-1 my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-11">
+            <div class="bg-white bg-opacity-75 p-4 rounded shadow-sm border text-dark">
+                <div th:if="${successMessage}" class="alert alert-success text-center">
+                    ✅ <span th:text="${successMessage}">Operacja zakończona sukcesem</span>
+                </div>
+                <div th:if="${errorMessage}" class="alert alert-warning text-center">
+                    ⚠️ <span th:text="${errorMessage}">Komunikat błędu</span>
+                </div>
+                <div class="mb-3">
+                    <div class="text-center mb-2">
+                        <h2 class="mb-0">Artykuły</h2>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <a href="/admin/dashboard/articles/create" class="btn btn-success">➕ Dodaj artykuł</a>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <label for="visibilityFilter" class="form-label">Widoczność:</label>
+                        <select id="visibilityFilter" class="form-select">
+                            <option value="">Wszystkie</option>
+                            <option value="true" selected>Widoczne</option>
+                            <option value="false">Ukryte</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="statusFilter" class="form-label">Status:</label>
+                        <select id="statusFilter" class="form-select">
+                            <option value="">Wszystkie</option>
+                            <option value="PUBLISHED" selected>Opublikowane</option>
+                            <option value="DRAFT">Szkice</option>
+                            <option value="ARCHIVED">Zarchiwizowane</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="sectionFilter" class="form-label">Sekcja:</label>
+                        <select id="sectionFilter" class="form-select">
+                            <option value="">Wszystkie</option>
+                            <option th:each="sec : ${sections}"
+                                    th:value="${sec.id}"
+                                    th:text="${sec.name}"
+                                    th:data-subsections="${#strings.arrayJoin(sec.subsections.![id + ':' + name], ',')}">
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="subsectionFilter" class="form-label">Podsekcja:</label>
+                        <select id="subsectionFilter" class="form-select" disabled>
+                            <option value="">Wybierz sekcję najpierw</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="row justify-content-center align-items-end g-2">
+                        <div class="col-auto">
+                            <label for="publishedFrom" class="form-label small mb-0">Data publikacji od:</label>
+                            <input type="date" id="publishedFrom" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-auto">
+                            <label for="publishedTo" class="form-label small mb-0">Data publikacji do:</label>
+                            <input type="date" id="publishedTo" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-auto">
+                            <label for="updatedFrom" class="form-label small mb-0">Data modyfikacji od:</label>
+                            <input type="date" id="updatedFrom" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-auto">
+                            <label for="updatedTo" class="form-label small mb-0">Data modyfikacji do:</label>
+                            <input type="date" id="updatedTo" class="form-control form-control-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="articlesTable" class="table table-striped table-bordered table-hover">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tytuł</th>
+                            <th>Widoczność</th>
+                            <th>Status</th>
+                            <th>Sekcja</th>
+                            <th>Podsekcja</th>
+                            <th>Utworzono</th>
+                            <th>Aktualizacja</th>
+                            <th>Autor</th>
+                            <th style="display:none;">SekcjaID</th>
+                            <th style="display:none;">PodsekcjaID</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="art : ${articles}"
+                            style="cursor:pointer;"
+                            th:onclick="|window.location.href='/admin/dashboard/articles/details/' + [[${art.id}]]|">
+                            <td th:text="${art.id}">1</td>
+                            <td th:text="${art.title} ?: 'Brak tytułu'">Tytuł</td>
+                            <td th:text="${art.visible}">true</td>
+                            <td th:text="${art.status} ?: 'Nieznany'">PUBLISHED</td>
+                            <td th:text="${art.subsection != null ? art.subsection.section.name : 'Brak'}">Sekcja</td>
+                            <td th:text="${art.subsection != null ? art.subsection.name : 'Brak'}">Podsekcja</td>
+                            <td th:attr="data-order=${#temporals.format(art.publishedAt, 'yyyy-MM-dd HH:mm')}"
+                                th:text="${art.publishedAt != null ? #temporals.format(art.publishedAt, 'yyyy-MM-dd HH:mm') : 'Brak danych'}">2025-09-10</td>
+                            <td th:attr="data-order=${#temporals.format(art.updatedAt, 'yyyy-MM-dd HH:mm')}"
+                                th:text="${art.updatedAt != null ? #temporals.format(art.updatedAt, 'yyyy-MM-dd HH:mm') : 'Brak danych'}">2025-09-10</td>
+                            <td th:text="${art.author != null ? art.author.firstName + ' ' + art.author.lastName : 'Brak autora'}">admin</td>
+                            <td th:text="${art.subsection != null ? art.subsection.section.id : ''}" style="display:none;"></td>
+                            <td th:text="${art.subsection != null ? art.subsection.id : ''}" style="display:none;"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center mt-4">
+                    <a th:href="@{/admin/dashboard}" class="btn btn-outline-primary">Powrót do panelu administracyjnego</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+
+<div th:replace="fragments :: accessibilityTools"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<script th:src="@{/js/adminArticleView.js}"></script>
+
+<script th:src="@{/js/wcag.js}"></script>
+
+</body>
+</html>

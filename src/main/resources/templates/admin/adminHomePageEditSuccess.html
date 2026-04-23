@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Strona główna zaktualizowana — Admin - BIP XYZ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/wcag.css}">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-dark text-white">
+
+<div th:replace="fragments :: background"></div>
+
+<div th:replace="fragments :: header"></div>
+
+<main class="container flex-grow-1 d-flex justify-content-center align-items-center py-5 my-5">
+    <div class="col-lg-8 col-md-10">
+        <div class="bg-white bg-opacity-75 p-5 rounded-4 shadow-sm border text-dark text-center">
+
+            <h2 class="mb-3 text-success">✅ Strona główna została zaktualizowana!</h2>
+            <p class="lead mb-4">
+                Zmiany zostały zapisane pomyślnie.<br>
+                Możesz teraz powrócić do strony głównej lub panelu administracyjnego.
+            </p>
+
+            <div class="d-flex justify-content-center gap-3">
+                <a th:href="@{/}" class="btn btn-primary btn-lg">
+                    🏠 Przejdź na stronę główną
+                </a>
+                <a th:href="@{/admin/dashboard}" class="btn btn-secondary btn-lg">
+                    ⚙️ Powrót do panelu administracyjnego
+                </a>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<div th:replace="fragments :: footer"></div>
+
+<div th:replace="fragments :: accessibilityTools"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:src="@{/js/wcag.js}"></script>
+</body>
+</html>

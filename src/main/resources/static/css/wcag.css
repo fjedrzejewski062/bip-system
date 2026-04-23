@@ -1,0 +1,292 @@
+/* ====================================== */
+/* ♿ BIP KLA – Styl WCAG + tryb kontrastu */
+/* ====================================== */
+
+.cursor-pointer { cursor: pointer; }
+
+.card-hover {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,.15);
+}
+
+/* ============================ */
+/* 🌓 Tryb wysokiego kontrastu  */
+/* ============================ */
+.high-contrast,
+.high-contrast body {
+    background-color: #000 !important;
+    color: #fff !important;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Tła sekcji, kart, nagłówków, list, dropdownów */
+.high-contrast .bg-dark,
+.high-contrast .bg-white,
+.high-contrast .bg-light,
+.high-contrast .bg-opacity-75,
+.high-contrast .card,
+.high-contrast .list-group-item,
+.high-contrast .dropdown-menu,
+.high-contrast .accordion-body,
+.high-contrast .accordion-button {
+    background-color: #000 !important;
+    color: #fff !important;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Teksty */
+.high-contrast .text-dark,
+.high-contrast .text-muted,
+.high-contrast .text-secondary,
+.high-contrast .text-white {
+    color: #fff !important;
+}
+
+/* Linki i elementy interaktywne */
+.high-contrast a,
+.high-contrast button,
+.high-contrast .btn,
+.high-contrast .nav-link,
+.high-contrast .breadcrumb-item a,
+.high-contrast .page-link {
+    color: #ff0 !important;
+    background-color: transparent !important;
+    border-color: #ff0 !important;
+    transition: all 0.3s ease;
+}
+
+.high-contrast a:hover,
+.high-contrast button:hover,
+.high-contrast .btn:hover,
+.high-contrast .nav-link:hover,
+.high-contrast .page-link:hover {
+    background-color: #ff0 !important;
+    color: #000 !important;
+}
+
+/* Aktywne elementy */
+.high-contrast .active,
+.high-contrast .show > .nav-link,
+.high-contrast .accordion-button:not(.collapsed) {
+    background-color: #222 !important;
+    color: #ff0 !important;
+}
+
+/* Obramowania i cienie */
+.high-contrast .border,
+.high-contrast .shadow-sm {
+    border-color: #fff !important;
+    box-shadow: none !important;
+}
+
+/* Fokus dla klawiatury */
+button:focus, a:focus {
+    outline: 3px solid #FFD700 !important;
+    outline-offset: 2px;
+}
+
+/* ================================ */
+/* 🎴 Karty artykułów i hover efekt */
+/* ================================ */
+.card {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #dee2e6;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+    border-color: #ffc107;
+}
+
+/* 🌙 Karty w trybie wysokiego kontrastu */
+.high-contrast .card {
+    background-color: #000 !important;
+    color: #fff !important;
+    border: 2px solid #ff0 !important;
+}
+
+.high-contrast .card-hover:hover {
+    background-color: #222 !important;
+    border-color: #ff0 !important;
+    box-shadow: 0 0 10px #ff0 !important;
+}
+
+/* Tytuły i tekst w kartach */
+.card .card-title {
+    font-weight: 600;
+}
+
+.card .card-text {
+    font-size: 0.95rem;
+}
+
+/* 🧩 Fokus kart */
+.card:focus-within,
+.card:focus {
+    outline: 3px solid #FFD700 !important;
+    outline-offset: 3px;
+}
+
+/* =================================== */
+/* 📊 DataTables – pełny tryb ciemny   */
+/* =================================== */
+.high-contrast .dataTables_wrapper,
+.high-contrast .dataTables_wrapper .row,
+.high-contrast table.dataTable,
+.high-contrast table.dataTable > thead > tr > th,
+.high-contrast table.dataTable > tbody > tr > td {
+    background-color: #000 !important;
+    color: #fff !important;
+    border-color: #ff0 !important;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Nagłówki tabel */
+.high-contrast table.dataTable thead th {
+    background-color: #111 !important;
+    color: #ff0 !important;
+    border-bottom: 2px solid #ff0 !important;
+}
+
+/* Wiersze */
+.high-contrast table.dataTable tbody tr {
+    background-color: #000 !important;
+    color: #fff !important;
+}
+.high-contrast table.dataTable tbody tr:nth-child(odd) {
+    background-color: #111 !important;
+}
+.high-contrast table.dataTable tbody tr:hover {
+    background-color: #222 !important;
+    color: #ff0 !important;
+    cursor: pointer;
+}
+
+/* Obramowania tabeli */
+.high-contrast table.dataTable,
+.high-contrast table.dataTable th,
+.high-contrast table.dataTable td {
+    border: 1px solid #444 !important;
+}
+
+/* Paginacja */
+.high-contrast .dataTables_paginate .paginate_button {
+    background-color: #000 !important;
+    color: #ff0 !important;
+    border: 1px solid #ff0 !important;
+}
+.high-contrast .dataTables_paginate .paginate_button:hover,
+.high-contrast .dataTables_paginate .paginate_button.current {
+    background-color: #ff0 !important;
+    color: #000 !important;
+}
+
+/* Filtrowanie, selecty, info */
+.high-contrast .dataTables_filter label,
+.high-contrast .dataTables_length label,
+.high-contrast .dataTables_info {
+    color: #ff0 !important;
+}
+.high-contrast .dataTables_filter input,
+.high-contrast .dataTables_length select {
+    background-color: #000 !important;
+    color: #ff0 !important;
+    border: 1px solid #ff0 !important;
+}
+.high-contrast .dataTables_wrapper .dataTables_paginate,
+.high-contrast .dataTables_wrapper .dataTables_info {
+    background-color: #000 !important;
+    color: #ff0 !important;
+}
+
+/* ============================ */
+/* ⚠️ Alerty Bootstrapa w darku */
+/* ============================ */
+.high-contrast .alert-success {
+    background-color: #003300 !important;
+    color: #00ff00 !important;
+    border: 1px solid #00ff00 !important;
+}
+.high-contrast .alert-warning {
+    background-color: #332b00 !important;
+    color: #ff0 !important;
+    border: 1px solid #ff0 !important;
+}
+.high-contrast .alert-danger {
+    background-color: #330000 !important;
+    color: #ff5555 !important;
+    border: 1px solid #ff5555 !important;
+}
+
+/* 🌑 Formularze i TinyMCE – styl w trybie wysokiego kontrastu */
+.high-contrast input.form-control,
+.high-contrast textarea.form-control,
+.high-contrast select.form-select {
+    background-color: #000 !important;
+    color: #fff !important;
+    border: 2px solid #ff0 !important;
+}
+
+.high-contrast input.form-control::placeholder,
+.high-contrast textarea.form-control::placeholder {
+    color: #ccc !important;
+}
+
+.high-contrast input.form-control:focus,
+.high-contrast textarea.form-control:focus,
+.high-contrast select.form-select:focus {
+    background-color: #111 !important;
+    border-color: #ff0 !important;
+    color: #fff !important;
+    box-shadow: 0 0 5px #ff0 !important;
+}
+
+/* 🪶 Przyciski formularza */
+.high-contrast .btn {
+    background-color: #000 !important;
+    color: #ff0 !important;
+    border: 2px solid #ff0 !important;
+}
+
+.high-contrast .btn:hover {
+    background-color: #ff0 !important;
+    color: #000 !important;
+}
+
+/* 🧩 TinyMCE wrapper (zewnętrzna ramka edytora) */
+.high-contrast .tox-tinymce {
+    background-color: #000 !important;
+    border: 2px solid #ff0 !important;
+}
+
+.high-contrast .tox-toolbar,
+.high-contrast .tox-menubar,
+.high-contrast .tox-toolbar__primary {
+    background-color: #000 !important;
+    border-bottom: 1px solid #444 !important;
+}
+
+.high-contrast .tox .tox-tbtn svg,
+.high-contrast .tox .tox-mbtn__select-label,
+.high-contrast .tox .tox-tbtn,
+.high-contrast .tox .tox-mbtn {
+    color: #ff0 !important;
+    fill: #ff0 !important;
+}
+
+.high-contrast .tox .tox-tbtn:hover,
+.high-contrast .tox .tox-mbtn:hover {
+    background-color: #222 !important;
+}
+
+.high-contrast .tox-statusbar {
+    background-color: #000 !important;
+    color: #ff0 !important;
+    border-top: 1px solid #444 !important;
+}

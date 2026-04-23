@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edytuj stronę główną - Admin - BIP XYZ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/wcag.css}">
+    <script src="https://cdn.tiny.cloud/1/7uxmeimc54w9s4s09uxa0dm67h50qv7u0ejkijh2kl096h5s/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+</head>
+<body class="bg-dark text-white">
+
+<div th:replace="fragments :: header"></div>
+
+<main class="container flex-grow-1 py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="bg-white bg-opacity-75 p-4 rounded shadow-sm border text-dark">
+
+                <h2 class="mb-4 text-center">Edytuj stronę główną</h2>
+
+                <div th:if="${successMessage}" class="alert alert-success text-center" th:text="${successMessage}"></div>
+
+                <form th:action="@{/admin/dashboard/homepage/edit}" method="post">
+                    <div class="mb-3">
+                        <label for="editor" class="form-label">Treść strony głównej (HTML)</label>
+                        <textarea id="editor" name="content" class="form-control" rows="15" th:utext="${content}"></textarea>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <button type="submit" class="btn btn-success me-2">💾 Zapisz zmiany</button>
+                        <a th:href="@{/admin/dashboard}" class="btn btn-secondary ms-2">↩️ Powrót do panelu administracyjnego</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="fragments :: footer"></div>
+
+<div th:replace="fragments :: accessibilityTools"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:src="@{/js/adminHomePageContentEdit.js}"></script>
+
+<script th:src="@{/js/wcag.js}"></script>
+
+</body>
+</html>

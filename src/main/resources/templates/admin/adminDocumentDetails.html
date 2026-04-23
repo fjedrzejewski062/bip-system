@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Szczegóły dokumentu - Admin — BIP XYZ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/wcag.css}">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-dark text-white">
+
+<div th:replace="fragments :: background"></div>
+
+<div th:replace="fragments :: header"></div>
+
+<main class="container flex-grow-1 my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="bg-white bg-opacity-75 p-4 rounded shadow-sm border text-dark text-center">
+                <div th:if="${successMessage}" class="alert alert-success text-center">
+                    ✅ <span th:text="${successMessage}">Operacja zakończona sukcesem</span>
+                </div>
+                <div th:if="${errorMessage}" class="alert alert-warning text-center">
+                    ⚠️ <span th:text="${errorMessage}">Komunikat błędu</span>
+                </div>
+                <h2 class="mb-4">📄 Szczegóły dokumentu</h2>
+
+                <p><strong>ID:</strong> <span th:text="${document.id}">1</span></p>
+                <p><strong>Nazwa pliku:</strong> <span th:text="${document.fileName}">plik.pdf</span></p>
+                <p><strong>Typ pliku:</strong> <span th:text="${document.fileType != null ? document.fileType : 'Nieznany'}">application/pdf</span></p>
+                <p><strong>Ścieżka w systemie:</strong> <span th:text="${document.storagePath}">/uploads/files/plik.pdf</span></p>
+                <p><strong>Autor artykułu:</strong>
+                    <span th:text="${document.article != null && document.article.author != null ? document.article.author.username : 'Brak'}">admin</span>
+                </p>
+                <p><strong>Dodano:</strong>
+                    <span th:text="${document.uploadedAt != null ? #temporals.format(document.uploadedAt, 'dd.MM.yyyy HH:mm') : 'Brak danych'}">16.09.2025 14:21</span>
+                </p>
+                <p><strong>Powiązany artykuł:</strong>
+                    <span th:if="${document.article != null}">
+                        <a th:href="@{'/admin/dashboard/articles/details/' + ${document.article.id}}"
+                           th:text="${document.article.title}">Tytuł artykułu</a>
+                    </span>
+                    <span th:if="${document.article == null}">Brak</span>
+                </p>
+                <p><strong>Podsekcja:</strong>
+                    <span th:text="${document.article != null && document.article.subsection != null ? document.article.subsection.name : 'Brak'}">Podsekcja</span>
+                </p>
+                <p><strong>Sekcja:</strong>
+                    <span th:text="${document.article != null && document.article.subsection != null && document.article.subsection.section != null ? document.article.subsection.section.name : 'Brak'}">Sekcja</span>
+                </p>
+
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <a th:href="@{'/admin/dashboard/documents/download/' + ${document.id}}"
+                       class="btn btn-primary">⬇️ Pobierz</a>
+                    <a th:href="@{'/admin/dashboard/documents/delete/' + ${document.id}}"
+                       class="btn btn-danger"
+                       onclick="return confirm('Czy na pewno chcesz usunąć ten dokument?');">
+                        🗑️ Usuń
+                    </a>
+                    <a th:href="@{'/admin/dashboard/documents'}" class="btn btn-secondary">↩️ Powrót</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="fragments :: footer"></div>
+
+<div th:replace="fragments :: accessibilityTools"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:src="@{/js/wcag.js}"></script>
+</body>
+</html>

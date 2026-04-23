@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dodawanie Artykułu - Redaktor - BIP XYZ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/wcag.css}">
+
+    <script src="https://cdn.tiny.cloud/1/7uxmeimc54w9s4s09uxa0dm67h50qv7u0ejkijh2kl096h5s/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-dark text-white">
+
+<div th:replace="~{fragments :: background}"></div>
+
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="container flex-grow-1 my-5">
+    <div class="container my-5">
+        <div class="col-md-8 offset-md-2">
+            <div class="bg-white bg-opacity-75 p-4 rounded shadow-sm border text-dark">
+                <div th:if="${successMessage}" class="alert alert-success text-center">
+                    ✅ <span th:text="${successMessage}">Operacja zakończona sukcesem</span>
+                </div>
+                <div th:if="${errorMessage}" class="alert alert-warning text-center">
+                    ⚠️ <span th:text="${errorMessage}">Komunikat błędu</span>
+                </div>
+                <h4>Dodaj nowy artykuł</h4>
+
+                <form id="articleForm"
+                      th:action="@{/editor/dashboard/articles/create}"
+                      method="post"
+                      enctype="multipart/form-data"
+                      th:object="${article}">
+
+                    <div class="mb-3">
+                        <label class="form-label">Tytuł artykułu</label>
+                        <input type="text" class="form-control" th:field="*{title}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Treść</label>
+                        <textarea id="editor" name="content" th:field="*{content}" style="min-height: 300px;"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" th:field="*{status}" required>
+                            <option value="DRAFT">Szkic</option>
+                            <option value="PUBLISHED">Opublikowany</option>
+                            <option value="ARCHIVED">Zarchiwizowany</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Widoczność</label>
+                        <select class="form-select" th:field="*{visible}" required>
+                            <option value="true">Widoczny</option>
+                            <option value="false">Ukryty</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Podsekcja</label>
+                        <select class="form-select" th:field="*{subsection.id}" required>
+                            <option th:each="sub : ${subsections}" th:value="${sub.id}" th:text="${sub.name}">Podsekcja</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Dodaj załączniki</label>
+                        <input type="file" class="form-control" id="fileInput" multiple>
+                        <small class="text-muted">Możesz dodawać pliki w kilku krokach. Zostaną zapisane razem.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Pliki do dodania:</label>
+                        <ul class="list-group" id="filePreviewList"></ul>
+                    </div>
+
+                    <input type="file" name="attachments" id="hiddenFileInput" multiple style="display: none;">
+
+                    <div class="d-flex justify-content-center gap-2 mt-3">
+                        <button type="submit" class="btn btn-success">💾 Zapisz</button>
+                        <a th:href="@{/editor/dashboard/articles}" class="btn btn-secondary">↩️ Powrót</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+
+<div th:replace="fragments :: accessibilityTools"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const fileInput = document.getElementById('fileInput');
+    const hiddenFileInput = document.getElementById('hiddenFileInput');
+    const filePreviewList = document.getElementById('filePreviewList');
+
+    let fileBuffer = [];
+
+    fileInput.addEventListener('change', (event) => {
+        const newFiles = Array.from(event.target.files);
+
+        newFiles.forEach(file => {
+            fileBuffer.push(file);
+            const li = document.createElement('li');
+            li.className = 'list-group-item d-flex justify-content-between align-items-center';
+            li.textContent = file.name;
+
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'btn btn-sm btn-danger';
+            removeBtn.textContent = '🗑️ Usuń';
+            removeBtn.onclick = () => {
+                fileBuffer = fileBuffer.filter(f => f !== file);
+                filePreviewList.removeChild(li);
+                syncHiddenInput();
+            };
+
+            li.appendChild(removeBtn);
+            filePreviewList.appendChild(li);
+        });
+
+        syncHiddenInput();
+        fileInput.value = '';
+    });
+
+    function syncHiddenInput() {
+        const dataTransfer = new DataTransfer();
+        fileBuffer.forEach(file => dataTransfer.items.add(file));
+        hiddenFileInput.files = dataTransfer.files;
+    }
+</script>
+
+<script th:src="@{/js/editorArticleCreateForm.js}"></script>
+
+<script th:src="@{/js/wcag.js}"></script>
+
+</body>
+</html>

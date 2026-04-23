@@ -1,0 +1,18 @@
+/* Quill alignment classes */
+.ql-align-left {
+    text-align: left;
+}
+.ql-align-center {
+    text-align: center;
+}
+.ql-align-right {
+    text-align: right;
+}
+.ql-align-justify {
+    text-align: justify;
+}
+
+.ql-editor ol,
+.ql-editor ul {
+    padding-left: 1.5rem;
+}
